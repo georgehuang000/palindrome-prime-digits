@@ -3,15 +3,14 @@ import Mathlib.Tactic.NormNum.Prime
 
 namespace PalindromeBases
 
-/- A bounded divisor check for the two large primes in the base-18 row. The
-   rectangular index keeps kernel reduction shallow. Every integer from 2 to
-   12289 is of the form 2 + 128*i + j with the displayed bounds. -/
-private theorem primeOfTrialGrid {n : ℕ} (hn : 2 ≤ n) (hs : n.sqrt ≤ 12289)
-    (trial : ∀ (i : Fin 96) (j : Fin 128), ¬(2 + i.val * 128 + j.val ∣ n)) :
+/- A rectangular index keeps kernel reduction shallow while testing every divisor
+   up to the square root. The number of rows can grow with the witness. -/
+theorem primeOfTrialGrid {n : ℕ} (rows : ℕ) (hn : 2 ≤ n) (hs : n.sqrt < 2 + rows * 128)
+    (trial : ∀ (i : Fin rows) (j : Fin 128), ¬(2 + i.val * 128 + j.val ∣ n)) :
     n.Prime := by
   refine Nat.prime_def_le_sqrt.mpr ⟨hn, ?_⟩
   intro d hd hds
-  let i : Fin 96 := ⟨(d - 2) / 128, by omega⟩
+  let i : Fin rows := ⟨(d - 2) / 128, by omega⟩
   let j : Fin 128 := ⟨(d - 2) % 128, Nat.mod_lt _ (by decide)⟩
   have heq : 2 + i.val * 128 + j.val = d := by dsimp [i, j]; omega
   simpa only [heq] using trial i j
@@ -19,14 +18,14 @@ private theorem primeOfTrialGrid {n : ℕ} (hn : 2 ≤ n) (hs : n.sqrt ≤ 12289
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 4000000 in
 private theorem prime18Left : Nat.Prime 144171977 :=
-  primeOfTrialGrid (by decide) (Nat.le_of_lt (Nat.sqrt_lt.mpr (by decide))) (by decide)
+  primeOfTrialGrid 96 (by decide) (Nat.sqrt_lt.mpr (by decide)) (by decide)
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 4000000 in
 private theorem prime18Right : Nat.Prime 144270943 :=
-  primeOfTrialGrid (by decide) (Nat.le_of_lt (Nat.sqrt_lt.mpr (by decide))) (by decide)
+  primeOfTrialGrid 96 (by decide) (Nat.sqrt_lt.mpr (by decide)) (by decide)
 
-private theorem digitsFromList {b n : ℕ} {ds : List ℕ} (hb : 1 < b)
+theorem digitsFromList {b n : ℕ} {ds : List ℕ} (hb : 1 < b)
     (hv : Nat.ofDigits b ds = n) (hd : ∀ x ∈ ds, x < b)
     (hl : ∀ h : ds ≠ [], ds.getLast h ≠ 0) : Nat.digits b n = ds := by
   rw [← hv]

@@ -64,7 +64,7 @@ private theorem twoDigitBound {b a n : ℕ} (hl : 2 ≤ (Nat.digits b n).length)
             _ ≤ Nat.ofDigits b (ys.reverse ++ [y,x]) := by rw [Nat.ofDigits_append]; omega
             _ = n := by rw [← he, Nat.ofDigits_digits]
 
-private theorem evenLength_of_lowerBound {b k p q : ℕ} (hb : 1 < b)
+theorem evenLength_of_lowerBound {b k p q : ℕ} (hb : 1 < b)
     (hp : (Nat.digits b p).length = k + 1) (hq : (Nat.digits b q).length = k + 1)
     (hlo : b ^ (2 * k + 1) ≤ p * q) : Even (Nat.digits b (p * q)).length := by
   have hpUpper : p < b ^ (k + 1) := by

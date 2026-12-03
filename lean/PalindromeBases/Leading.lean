@@ -15,12 +15,12 @@ theorem ceilSqrt_bounds {b : ℕ} (hb : 0 < b) :
   simp only [Nat.add_sub_cancel]
   constructor <;> omega
 
-private theorem digits_base_succ {b : ℕ} (hb : 1 < b) :
+theorem digits_base_succ {b : ℕ} (hb : 1 < b) :
     Nat.digits b (b+1) = [1,1] := by
   rw [show b+1 = 1+b*1 by omega, Nat.digits_add b hb 1 1 hb (Or.inl (by decide))]
   rw [Nat.digits_of_lt b 1 (by decide) hb]
 
-private theorem leading_lower_value {b m n : ℕ} (hb : 0 < b) (hn : n ≠ 0)
+theorem leading_lower_value {b m n : ℕ} (hb : 0 < b) (hn : n ≠ 0)
     (hl : m ≤ leadingDigit b n) : m ≤ n := by
   have hpow : 1 ≤ b ^ ((Nat.digits b n).length-1) := Nat.pow_pos hb
   have h := Nat.mul_le_mul_left m hpow
