@@ -1,8 +1,28 @@
 # A084352 及 17／18 进制分界的已有工作
 
-检索日期为 2026-12-02。待比较的命题是：固定阈值 3，在整数进制 $b\ge2$ 中，对每一对等长素数 $p,q$，若 $pq$ 为该进制回文，则这两个因子的全部数码中至少一个至多为 3。允许 $p=q$，允许一位数回文。研究笔记给出的成立范围是 $2\le b\le17$。另一个待查命题是十进制中只有 $3\times3$ 的最小数码等于 3。
+2026-12-02 初查，2026-12-03 复核。待比较的命题是：固定阈值 3，在整数进制 $b\ge2$ 中，对每一对等长素数 $p,q$，若 $pq$ 为该进制回文，则这两个因子的全部数码中至少一个至多为 3。允许 $p=q$，允许一位数回文。研究笔记给出的成立范围是 $2\le b\le17$。另一个待查命题是十进制中只有 $3\times3$ 的最小数码等于 3。
 
-## 能从原始来源确认的内容
+## 2026-12-03 复核
+
+### 2009 年书页与可读的同名文章
+
+Earls 在 OEIS A168466 列出了章名 *Brilliant Numbers and a Few Sequences*、书名 *Mathematical Bliss*、出版社 Pleroma Publications、2009 年、页码 8–11 和 ASIN B002ACVZ6O。按该章名找到作者于 2008 年 11 月 14 日在 *Yankee Pot Roast* 发表的同名全文。[作者书目](https://oeis.org/A168466/internal) · [2008 年全文](https://www.yankeepotroast.org/archives/2008/11/brilliant_numbe.html)
+
+逐段对照，2008 年文章先按十进制定义两个等长质数的乘积，列举其中的回文数，询问长达 50 位、100 位的例子。随后依次讨论以 2 为底的费马伪素数和十进制补数拼接。作者的三条书目对应同样的顺序：回文 brilliant 数在第 9–10 页，费马伪素数在第 10 页，十进制补数拼接在第 10–11 页。伪素数段落中的 2 指费马同余的底。2008 年全文没有讨论因子数码最小值或 17／18 分界。这样的对应能定位主题，书版是否增删仍需逐页核对。[回文数页码](https://oeis.org/A084350) · [伪素数页码](https://oeis.org/A086837) · [补数页码](https://oeis.org/A084629)
+
+关于数码最小值，Earls 在 2003 年 6 月 22 日署名的 A084352 条目明确提出十进制上界 3 的猜想，并举出 989 的两个质因子 23 和 43。该条目没有写出其他进制的分类；第 9–10 页的引文出现在母序列 A084350 的书目中。[A084352 官方原始记录](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A084/A084352.seq) · [A084350 官方原始记录](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A084/A084350.seq)
+
+Wayback Machine 保存的旧 Amazon 商品页有作者的 2009 年介绍，可以补查版本线索；该存档没有可用于逐字比对的第 9–10 页内文。[旧书商品页存档](https://web.archive.org/web/20111227082100/http://www.amazon.com:80/Mathematical-Bliss-Jason-Earls/dp/B002ACVZ6O)
+
+### 直接讨论数码最小值的 2026 年书章
+
+Earls 的 *A Few Million Calculations: Probing the Secrets of Numbers*（Lulu，2026 年 4 月 19 日，ISBN 9781105393525）在公开目录中列有 *Digit Minima of Factors of Palindromic Brilliants*。书名、作者、出版日期和 ISBN 可与 Google Books 交叉核对。目录足以确认主题相同，尚不能判断他在书中证明了十进制唯一取等、试验了其他进制，或给出了准确的分类。[公开目录](https://www.booktopia.com.au/a-few-million-calculations-jason-earls/book/9781105393525.html) · [Google Books 书目](https://books.google.com/books?id=2xUS0gEACAAJ)
+
+本轮直接查询 Google Books 的可读状态，返回 `preview=noview`。以 ISBN 查 Open Library、以 ISBN 或书名查 Internet Archive 均返回零条。本轮尚未取得该章正文和 2009 年第 9–10 页的书版。后续最能改变结论的证据是 2026 年该章对进制范围、18 进制反例或十进制等号情形的具体表述。[Google Books 预览状态](https://books.google.com/books?bibkeys=ISBN:9781105393525&jscmd=viewapi) · [Open Library 查询](https://openlibrary.org/search.json?isbn=9781105393525&limit=3) · [Internet Archive 查询](https://archive.org/advancedsearch.php?q=isbn%3A9781105393525+OR+title%3A%22A+Few+Million+Calculations%22&output=json&rows=3)
+
+**对研究稿的影响。** 可陈述本稿给出所有进制的完整分类和可复核的 Lean 证明。对上界 3 的十进制猜想应归功于 Earls。在目前读到的先前正文中没有发现 17／18 分界；这项结论的发表优先权仍悬而未决。
+
+## 2026-12-02 初查时能从原始来源确认的内容
 
 | 来源 | 可复核的段落及其与本稿的关系 |
 |---|---|

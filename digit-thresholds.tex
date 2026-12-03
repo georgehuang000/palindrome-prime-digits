@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\hypersetup{pdftitle={Digit thresholds for palindromic products of two primes}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Digit thresholds for palindromic products\\[2pt] of two primes\par}
+\vspace{5pt}
+{\small Research draft \enspace$\cdot$\enspace 3 December 2026}
+\end{center}
+\begin{abstract}
+Suppose two primes of equal length in base \(b\) have a palindromic
+product. For which bases must one of their digits be less than \(m\)?
+For prime \(m\) the answer is \(2\le b\le m^2\), with \(m^2-1\)
+removed. For composite \(m\) the range left by the general
+argument is finite and depends on the next prime. For \(m=6\) we
+resolve it: the property holds precisely for \(2\le b\le37\).
+\end{abstract}
+
+In base 24, \(5\cdot5\) is written \(11\). In base 25 the same product
+is written \(10\). In fact every palindromic product of two equal-length
+primes in base 25 has a factor digit below 5. The intervening failure
+at base 24 is part of a general pattern.
+
+Write \(P_m(b)\) for the assertion that whenever equal-length primes
+\(p,q\) have a palindromic product in base \(b\), at least one digit
+of \(p\) or \(q\) is strictly less than \(m\). Bases and thresholds
+are integers at least 2. We allow \(p=q\) and one-digit palindromes.
+Earls conjectured \(P_4(10)\) in 2003 \cite{earls}. A previous note
+classifies \(P_4(b)\) \cite{previous}.
+
+\begin{lemma}\label{lem}
+If all factor digits are at least \(m\) and the palindrome \(pq\)
+has even length, then \(pq=b+1\).
+\end{lemma}
+\begin{proof}
+In a palindrome of even length, digits in mirror positions have
+opposite signs modulo \(b+1\), since \(b\equiv-1\pmod{b+1}\).
+Thus \(b+1\mid pq\). If \(b+1\) were prime, it would equal a factor
+and have expansion \(11\). The only composite divisor of \(pq\) is
+\(pq\) itself, also when \(p=q\).
+\end{proof}
+
+\begin{theorem}\label{thm}
+For prime \(m\), \(P_m(b)\) holds if and only if \(b\le m^2\) and
+\(b\ne m^2-1\). For composite \(m\), let \(s\) be the least prime
+greater than \(m\). Then \(P_m(b)\) holds for \(b\le m^2+1\).
+It fails for \(b=s^2-1\) and for every \(b>s^2\).
+\end{theorem}
+\begin{proof}
+Suppose \(P_m(b)\) fails and let \(d\) be the common factor length.
+Each factor is at least \(m b^{d-1}\). For \(b\le m^2\) this gives
+\(b^{2d-1}\le pq<b^{2d}\). By Lemma~\ref{lem},
+\(m^2\le pq=b+1\le m^2+1\). If either prime exceeded \(m\), their
+product would be at least \(m(m+1)>m^2+1\). Thus \(p=q=m\)
+and \(b=m^2-1\). Conversely, for prime \(m\), the square \(m^2\)
+is written \(11\) in base \(m^2-1\) and is a single digit in every
+base larger than \(m^2\). This proves the prime case.
+
+For composite \(m\), both factors are at least \(m+1\).
+It remains to examine \(b=m^2+1\). If \(d=1\), then \(pq>b\). If
+\(d\ge2\), the first two digits of each factor give the lower bound
+\(m(b+1)b^{d-2}\). Since \(m^2(b+1)^2-b^3=b^2-b-1>0\),
+we again have \(pq\ge b^{2d-1}\). Its even length would force
+\(pq=b+1\), contrary to \(pq\ge(m+1)^2\). The stated failures
+follow by taking \(p=q=s\).
+\end{proof}
+
+\newpage
+\begin{theorem}
+An equal-length pair of primes with a palindromic product must have
+a factor digit at most 5 precisely in bases 2 through 37.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm} with \(m=6\) and \(s=7\). Table~\ref{tab}
+supplies a counterexample in each remaining base, including
+the simple case \(7^2=(11)_{48}\).
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{r rr @{\hspace{12mm}} r rr}
+\toprule
+\(b\)&\(p\)&\(q\)&\(b\)&\(p\)&\(q\)\\
+\midrule
+38&488349997&488432171 &44&12109&12163\\
+39&365411&373501       &45&12539&13669\\
+40&393847&413537       &46&293&311\\
+41&257&257             &47&293&307\\
+42&457609&498761       &48&7&7\\
+43&271&281             &49&307&373\\
+\bottomrule
+\end{tabular}
+\caption{Factors in decimal. In the indicated base their lengths agree,
+all their digits are at least 6, and their product is a palindrome.}\label{tab}
+\end{table}
+For \(b=38\), the two factors have expansions
+\[
+(6,6,7,30,19,27)_{38}\quad\hbox{and}\quad(6,6,9,11,16,7)_{38}.
+\]
+Their product is \(238525849242553487\), with expansion
+\[
+(37,37,27,14,7,23,7,14,27,37,37)_{38}.
+\]
+Repeated division by \(b\) verifies the digits in each row. Trial
+division through the integer square root verifies primality. The
+companion Lean 4.19.0 project checks both theorems, including these
+twelve witnesses.
+
+\paragraph{An extremal check in base 18.}
+The base-18 witness in the earlier \(m=4\) classification has seven
+digits in each factor. It is the least such product. Indeed an
+even-length counterexample would have a factor \(19=(11)_{18}\).
+For length \(d\) put \(L_d=4(18^d-1)/17\). In any counterexample
+\[
+L_d\le p\le q\le \left\lfloor(18^{2d-1}-1)/L_d\right\rfloor,
+\qquad pq<18^{2d-1}.
+\]
+The accompanying exhaustive script sieves this interval, filters the
+factor digits and tests unordered pairs. No pair works for \(d\le6\).
+For \(d=7\), exactly two of the 30,038,113 eligible pairs work:
+\[
+144171977\cdot144270943,\qquad 144182029\cdot144292367.
+\]
+The first product is smaller. Any two factors of at least eight digits
+have a larger product. This minimality check uses finite enumeration.
+
+\paragraph{Sources and preparation.}
+Earls also lists a chapter on factor digit minima in his 2026 book
+\cite{later}. We have consulted the contents listing only and leave
+priority for the general-base results open. OpenAI Codex developed
+the arguments, searched for witnesses and prepared this research draft.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\small
+\bibitem{earls} J. Earls, \href{https://oeis.org/A084352}{OEIS A084352} (2003).
+\bibitem{previous} \href{https://github.com/georgehuang000/palindrome-prime-digits/releases/tag/v1.0.0}{\emph{Small digits in the prime factors of a palindrome}}, v1.0.0 (2026).
+The decimal formalization is credited in \href{https://github.com/lefttosolve2/open-math-agents/pull/34022}{Left to Solve PR 34022}.
+\bibitem{later} J. Earls, \emph{A Few Million Calculations}, Lulu (2026),
+ISBN 9781105393525, chapter \emph{Digit Minima of Factors of Palindromic Brilliants}.
+\end{thebibliography}
+\end{document}

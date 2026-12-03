@@ -1,0 +1,8 @@
+'PalindromeBases.four_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.exception_at_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.prime_square_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.prime_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.composite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.composite_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.five_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.six_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

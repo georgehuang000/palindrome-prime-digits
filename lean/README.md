@@ -26,3 +26,20 @@ The first command downloads the precompiled dependencies used by this project. T
 Mathlib stores digits starting at the units place. The code defines the leading digit at the other end of the list and reverses the list before taking the first two decimal digits. The finite counterexamples give explicit expansions in the units-first convention. For the two largest primes, a bounded divisor check covers all possible trial divisors up to the square root. Lean checks the numeric certificates internally. The manuscript also supplies an independent Python implementation for readers who want to inspect the table directly.
 
 The formalization was written with OpenAI Codex. The decimal conjecture is due to Jason Earls. See [NOTICE.md](NOTICE.md) for the sources and credits of the earlier decimal arguments.
+
+## Variable digit thresholds
+
+The follow-up defines `DigitBelow m b` with the strict inequality `digit < m`. Thus the digit bounds 3, 4 and 5 correspond to thresholds 4, 5 and 6. A single digit is a palindrome and the prime factors may be equal, as in the original theorem.
+
+- For prime `m`, the valid bases are exactly `b ≤ m²` with `b + 1 ≠ m²`, among bases at least 2. At the excluded base, the two factors `m` give the palindrome `11`.
+- For composite `m ≥ 4`, all bases through `m² + 1` work. Given any prime `s > m`, the base `s² − 1` and all bases greater than `s²` fail. The intermediate bases are left open by this general result.
+- For `m = 6`, the property holds exactly in bases 2 through 37. Twelve explicit pairs settle the bases 38 through 49; starting at 50, use 7 twice.
+
+The general proofs and the bound-four classification are in [Threshold.lean](PalindromeBases/Threshold.lean). The bound-five classification and its certificates are in [ThresholdSix.lean](PalindromeBases/ThresholdSix.lean). To audit the new results after building, run:
+
+```sh
+lake build
+lake env lean ThresholdAudit.lean
+```
+
+The base-38 witness uses primes above 488 million. Its primality certificates cover every possible divisor up to the square root using a rectangular grid of indices. Digit expansions are checked by reconstructing integers from the listed digits, with the units digit first. The axiom output is recorded in [threshold-verification.txt](threshold-verification.txt). The separate Python enumeration of the least base-18 counterexample is documented in the [research note](../后续选题与验证.md).
