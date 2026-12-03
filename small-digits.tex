@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\hypersetup{pdftitle={Small digits in the prime factors of a palindrome}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Small digits in the prime factors\\[2pt]of a palindrome\par}
+\vspace{6pt}
+{\small Research draft \enspace$\cdot$\enspace 2 December 2026\par}
+\end{center}
+\begin{abstract}
+If two primes of equal decimal length multiply to a palindrome, one of their
+digits is at most three. We determine the bases in which this assertion
+holds with the same bound: precisely the bases from 2 through 17. A bound
+on the leading digits proves one direction. For the converse, eight explicit
+products suffice. In base ten, if each factor has at least two digits,
+one of their first two digits is at most two, and this bound is attained.
+\end{abstract}
+
+\section{A bound on the leading digits}
+The factorization $989=23\cdot43$ illustrates Jason Earls's sequence
+A084352: the product is a decimal palindrome, its prime factors have equal
+length, and the smallest digit in the factors is 2. Earls conjectured
+that this minimum never exceeds 3 \cite{earls}. A Lean proof of the
+decimal assertion was subsequently recorded by the Left to Solve project
+\cite{lean}. A related question of Earls requires the factors themselves
+to be palindromes and allows them to have different lengths \cite{earls}.
+
+Fix an integer base $b\ge2$. All expansions below are taken without
+leading zeros. A single digit is a palindrome, and the two primes may
+coincide.
+
+\begin{theorem}\label{thm:main}
+The bases $b$ for which every palindromic product of two equal-length
+primes has a digit at most $3$ in at least one factor are exactly
+$2,3,\ldots,17$.
+\end{theorem}
+
+An even-length palindrome in base $b$ is divisible by $b+1$:
+modulo $b+1$ the powers of $b$ alternate in sign, so each pair of
+mirror digits cancels \cite{tp}. If $b+1$ divides a product of two primes
+$pq$, there are only two possibilities. When $b+1$ is prime it equals
+one of the factors, and its expansion is $(11)_b$. When $b+1$ is composite
+it equals $pq$, the only composite divisor of $pq$.
+
+\begin{lemma}\label{lem:leading}
+Put $m=\lceil\sqrt b\rceil$. Suppose two primes of equal base-$b$ length
+have a palindromic product. Both leading digits are at least $m$ if and only
+if $b=m^2-1$ and both primes equal $m$.
+\end{lemma}
+\begin{proof}
+Let $d$ be the common length. If both leading digits are at least $m$,
+then
+\[
+       b^{2d-1}\ \le\ m^2 b^{2d-2}\ \le\ pq\ <\ b^{2d}.
+\]
+The product has $2d$ digits, hence $b+1\mid pq$. A factor $(11)_b$
+would have leading digit $1<m$, so $pq=b+1$. Each factor is at least $m$.
+If either were larger, their product would be at least $m(m+1)>b+1$.
+Thus $p=q=m$ and $b=m^2-1$. Conversely, in base $m^2-1$ the prime
+$m$ is a single digit and its square is $(11)_b$.
+\end{proof}
+
+\section{The threshold at base 18}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $2\le b\le16$ we have $\lceil\sqrt b\rceil\le4$.
+Lemma~\ref{lem:leading} gives a leading digit at most $3$ unless
+$p=q=m$ and $b=m^2-1$. In that case $m$ is a prime at most $4$,
+so the digit $m$ itself is at most $3$.
+
+Now let $b=17$ and suppose all digits of both factors are at least $4$.
+For $d\ge2$ the smallest possible first two digits give
+$(44)_{17}=72$, and $72^2=5184>4913=17^3$. Each factor is at least
+$72\cdot17^{d-2}$, so $17^{2d-1}<pq<17^{2d}$. For $d=1$ the
+factors are primes at least $5$, giving $17<25\le pq<17^2$.
+In either case the product has even length. Thus $18\mid pq$, which is
+impossible since $18$ has three prime factors counted with multiplicity.
+
+For the reverse implication, consider first $b=24$. Here
+$5\cdot5=25=(11)_{24}$. Both factors have the single digit $5$,
+but their product reads the same in either direction. Table~\ref{tab:witness}
+gives such a pair for each base from 18 to 25. For every $b\ge26$ the
+same product $5\cdot5=25$ occupies a single digit, so these bases are
+covered as well.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}r rr lll@{}}
+\toprule
+$b$ & \multicolumn{2}{c}{Factors in decimal} &
+\multicolumn{3}{c}{Expansions in base $b$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+ & $p$ & $q$ & $p$ & $q$ & $pq$\\
+\midrule
+18 & 144171977 & 144270943 & \texttt{4456F45} & \texttt{4465EC7} & \texttt{HHB966D669BHH}\\
+19 & 29131 & 29483 & \texttt{44D4} & \texttt{45CE} & \texttt{I4G7G4I}\\
+20 & 33797 & 36307 & \texttt{449H} & \texttt{4AF7} & \texttt{J39393J}\\
+21 & 1877 & 2113 & \texttt{458} & \texttt{4GD} & \texttt{K858K}\\
+22 & 2039 & 2053 & \texttt{44F} & \texttt{457} & \texttt{HJ2JH}\\
+23 & 101 & 107 & \texttt{49} & \texttt{4F} & \texttt{K9K}\\
+24 & 5 & 5 & \texttt{5} & \texttt{5} & \texttt{11}\\
+25 & 107 & 139 & \texttt{47} & \texttt{5E} & \texttt{NJN}\\
+\bottomrule
+\end{tabular}
+\caption{Counterexamples. The letters A through N denote the digits
+10 through 23. Trial division up to the integer square root verifies each
+prime. Repeated division by $b$ recovers the three expansions from $p,q,pq$.}
+\label{tab:witness}
+\end{table}
+
+\section{The first two decimal digits}
+\begin{proposition}\label{prop:decimal}
+Let $p$ and $q$ be primes with $d\ge2$ decimal digits each. If their
+product is a palindrome, then some digit among the first two of $p$ and
+the first two of $q$ is at most $2$. The bound is sharp.
+\end{proposition}
+\begin{proof}
+If all four digits were at least $3$, each factor would be at least
+$33\cdot10^{d-2}$. Since $33^2=1089>10^3$, the product would have
+$2d$ digits. The divisor $11$ would then have to be one of the two
+prime factors, contrary to the choice of the four digits.
+The example $23\cdot43=989$ attains the bound.
+\end{proof}
+The one-digit primes at least $3$ are $3$, $5$ and $7$. Their six
+products are $9$, $15$, $21$, $25$, $35$ and $49$. Only $9$ is a
+palindrome. Thus the minimum in A084352 equals $3$ only for $3\cdot3=9$.
+
+\smallskip
+\noindent\textit{Formal verification.} The companion Lean 4.19.0 project
+contains kernel-checked proofs of Theorem~\ref{thm:main}
+(\texttt{PalindromeBases.classification}), Lemma~\ref{lem:leading}
+and Proposition~\ref{prop:decimal}, including sharpness and the one-digit exception.
+Lean checks primality and the digit expansions in Table~\ref{tab:witness}.
+The companion script \texttt{verify.py} independently reproduces the table.
+
+\smallskip
+\noindent\textit{Preparation.} OpenAI Codex developed the derivations,
+searched for the counterexamples, drafted the text and wrote the Lean
+formalization and its computational checks.
+
+\begin{thebibliography}{3}\small
+\bibitem{earls} J. Earls, sequences
+\href{https://oeis.org/A084352}{A084352} and
+\href{https://oeis.org/A084189}{A084189}, OEIS (2003).
+\bibitem{lean} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/34022}{Lean proof of A084352, PR 34022}
+(2026). Statement by \texttt{@avivorly}, proof by \texttt{@eliayousf}.
+\bibitem{tp} A. Tuxanidy and D. Panario,
+\href{https://doi.org/10.1093/imrn/rnae174}{Infinitude of palindromic almost-prime numbers},
+\emph{Int. Math. Res. Not.} 2024, 12466--12503.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib4 v4.19.0 c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+lake build
+Build completed successfully.
+
+lake env lean Audit.lean
+'PalindromeBases.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.ceilSqrt_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.leading_digits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.decimal_leading_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.decimal_only_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.decimal_minimum_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromeBases.decimal_sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
